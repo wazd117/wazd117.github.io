@@ -7,7 +7,7 @@ import {
   NavLink,
   WindowFrame,
   IconGlobe,
-  IconUser,
+  //IconUser,
   IconFolder,
   IconDocument,
   IconMonitor,
