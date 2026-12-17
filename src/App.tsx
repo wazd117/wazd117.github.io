@@ -21,6 +21,34 @@ import './App.css'
 // 修改这一处即可更新 GitHub 个人主页链接。
 const GITHUB_URL = 'https://github.com/wazd117'
 
+//导入自定义icons
+const customIcons = import.meta.glob<string>(
+  './assets/icons/*.{png,svg,webp,jpg,jpeg,ico}',
+  {
+    eager: true,
+    query: '?url',
+    import: 'default'
+  }
+)
+
+const AvatarIcon = CustomIcon('msnlittlegreenman.jpg')
+
+function CustomIcon(name: string) {
+  return function Icon({ size = 62 }: { size?: number }) {
+    return (
+      <img
+        src={customIcons[`./assets/icons/${name}`]}
+        width={size}
+        height={size}
+        className="custom-icon"
+        alt=""
+      />
+    )
+  }
+}
+
+
+
 type Page = 'home' | 'about' | 'projects' | 'resume' | 'research' | 'games' | 'contact' | 'log'
 
 const pageTitles: Record<Page, string> = {
@@ -35,7 +63,7 @@ const pageTitles: Record<Page, string> = {
 }
 
 const workspace = [
-  { page: 'about', title: 'My Profile', description: 'About me', Icon: IconUser },
+  { page: 'about', title: 'My Profile', description: 'About me', Icon: CustomIcon('msnlittlegreenman.jpg')},
   { page: 'projects', title: 'Project Gallery', description: 'Selected works', Icon: IconFolder },
   { page: 'research', title: 'Research Lab', description: 'Academic research', Icon: IconMonitor },
   { page: 'games', title: 'Game Studio', description: 'Design & prototypes', Icon: IconGamepad },
@@ -117,7 +145,7 @@ function App() {
               icon={<IconGlobe size={19} aria-hidden="true" />}>
               <div className="aero-hero">
                 <div className="aero-avatar" aria-hidden="true">
-                  <IconUser size={78} />
+                  <AvatarIcon size={78} />
                 </div>
                 <div className="aero-intro">
                   <p className="aero-eyebrow">Welcome to my digital world</p>
@@ -212,7 +240,7 @@ function Detail({ page }: { page: Exclude<Page, 'home'> }) {
   switch (page) {
     case 'about':
       return <Card variant="glass" className="aero-content-card">
-        <IconUser size={50} aria-hidden="true" />
+        <AvatarIcon size={50} aria-hidden="true" /> 
         <h2>About me</h2>
         <p>Personal introduction, education and interests will appear here.</p>
         <p className="aero-placeholder">Profile details have not been added yet.</p>
