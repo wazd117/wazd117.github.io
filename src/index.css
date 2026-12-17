@@ -6,3 +6,18 @@ body {
 #root {
     min-height: 100vh;
 }
+
+#root::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-color: #075477;
+    background-image: url("./assets/vista-aurora.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
